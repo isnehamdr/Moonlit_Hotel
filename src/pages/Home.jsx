@@ -9,6 +9,8 @@ import Welcome from '../components/Welcome';
 import Adventure from '../components/Adventure';
 import Facilities from '../components/Facilities';
 import Navigation from '../components/Navigation';
+import Location from '../components/Location';
+import Questions from '../components/Questions';
 
 function Home() {
   return (
@@ -21,7 +23,9 @@ function Home() {
         <Facilities/>
         <Rooms/>
         <Booking/>
-        <Events/>      
+        <Events/>   
+        <Location/>   
+        <Questions/>
         <Footer/>
 
       </div> 
