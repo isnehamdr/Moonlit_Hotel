@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -9,59 +9,56 @@ const Adventure = () => {
   const activities = [
     {
       id: 1,
-      title: "Elephant Ride",
-      image: "/images/elephantride.avif",
-      category: "JUNGLE EXPERIENCE",
-      link: "/experiences/elephant-ride-experience",
-    },
-    {
-      id: 2,
-      title: "Jeep Safari",
+      number: "01",
+      title: "Jeep safari",
+      description:
+        "Guided drives into the national park with trained naturalist guides.",
       image: "/images/jeepsafari.avif",
-      category: "ADVENTURE",
       link: "/experiences/jeep-safari-adventure",
     },
     {
-      id: 3,
+      id: 2,
+      number: "02",
       title: "Canoeing",
+      description:
+        "Glide along the river and watch birds and wildlife from the water.",
       image: "/images/canoeing.avif",
-      category: "WATER ACTIVITY",
       link: "/experiences/canoeing-on-rapti-river",
     },
     {
-      id: 4,
-      title: "Jungle Walk",
+      id: 3,
+      number: "03",
+      title: "Jungle walk",
+      description:
+        "Walk with a guide through forest and grassland, reading tracks and sounds.",
       image: "/images/junglewalk.avif",
-      category: "NATURE EXPLORATION",
       link: "/experiences/jungle-walking-tour",
     },
     {
-      id: 5,
-      title: "Wellness Sanctuary",
-      image: "/images/wellness.avif",
-      category: "SPA & RELAXATION",
+      id: 4,
+      number: "04",
+      title: "Birdwatching",
+      description:
+        "Spot the many bird species that live in and around the park.",
+      image: "/images/birdwatching.jpeg",
       link: "",
     },
     {
-      id: 6,
-      title: "Cultural Experience",
-      image: "/images/cultural1.jpg",
-      category: "LOCAL HERITAGE",
-      link: "/experiences/tharu-cultural-dance-show",
-    },
-    {
-      id: 7,
-      title: "Village Tour",
-      image: "/images/village.avif",
-      category: "CULTURAL",
-      link: "/experiences/village-tour-experience",
-    },
-    {
-      id: 8,
-      title: "Tharu Dance Show",
+      id: 5,
+      number: "05",
+      title: "Tharu culture",
+      description:
+        "Village visits and cultural programmes with the local Tharu community.",
       image: "/images/cultural.jpg",
-      category: "ENTERTAINMENT",
       link: "/experiences/tharu-cultural-dance-show",
+    },
+    {
+      id: 6,
+      number: "06",
+      title: "Your own plan",
+      description: "",
+      image: "/images/plan.jpeg",
+      link: "",
     },
   ];
 
@@ -79,30 +76,21 @@ const Adventure = () => {
     responsive: [
       {
         breakpoint: 1024,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        },
+        settings: { slidesToShow: 3, slidesToScroll: 1 },
       },
       {
         breakpoint: 768,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1,
-        },
+        settings: { slidesToShow: 2, slidesToScroll: 1 },
       },
       {
         breakpoint: 640,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-        },
+        settings: { slidesToShow: 1, slidesToScroll: 1 },
       },
     ],
   };
 
   return (
-    <div className="bg-white pt-8 sm:pt-18 pb-6 sm:pb-8 px-2 sm:px-6 ">
+    <div className="bg-white pt-8 sm:pt-18 pb-6 sm:pb-8 px-2 sm:px-6">
       <div className="text-center max-w-3xl mx-auto">
         <span className="text-sm sm:text-md md:text-lg font-medium text-[#55694f]">
           EXPERIENCE THE WILDERNESS
@@ -113,45 +101,57 @@ const Adventure = () => {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-2 sm:px-8 lg:px-8 pb-14 lg:pb-20">
-        <div className="">
-          <Slider {...settings}>
-            {activities.map((activity, index) => (
-              <div key={activity.id} className="px-2 sm:px-3 lg:px-4 pt-12">
-                <div
-                  className={`relative overflow-hidden shadow-lg group ${
-                    index % 2 === 0
-                      ? "-translate-y-2 sm:-translate-y-4"
-                      : "translate-y-2 sm:translate-y-4"
-                  } transition-transform duration-500`}>
-                  <div className="relative h-[300px] sm:h-[400px] lg:h-[500px] overflow-hidden">
-                    <img
-                      src={activity.image}
-                      alt={activity.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
-                    <div className="absolute inset-2 sm:inset-3 border border-[#ba9d75] pointer-events-none"></div>
-                  </div>
+        <Slider {...settings}>
+          {activities.map((activity, index) => (
+            <div key={activity.id} className="px-2 sm:px-3 lg:px-4 pt-12">
+              <div
+                className={`relative overflow-hidden shadow-lg group ${
+                  index % 2 === 0
+                    ? "-translate-y-2 sm:-translate-y-4"
+                    : "translate-y-2 sm:translate-y-4"
+                } transition-transform duration-500`}
+              >
+                <div className="relative h-[340px] sm:h-[420px] lg:h-[500px] overflow-hidden">
+                  <img
+                    src={activity.image}
+                    alt={activity.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                  <div className="absolute inset-2 sm:inset-3 border border-[#ba9d75] pointer-events-none"></div>
+                </div>
 
-                  <div className="absolute bottom-0 left-0 right-0 text-white p-3 sm:p-4 md:p-5">
-                    <p className="text-xs sm:text-sm font-normal tracking-wider opacity-90">
-                      {activity.category}
+                {/* Number */}
+                <span className="absolute top-5 left-5 sm:top-6 sm:left-6 font-serif text-xl sm:text-2xl text-white/90 tracking-wider">
+                  {activity.number}
+                </span>
+
+                {/* Content */}
+                <div className="absolute bottom-0 left-0 right-0 text-white px-5 pb-5 sm:px-6 sm:pb-6 md:px-7 md:pb-7">
+                  <p className="text-lg sm:text-xl md:text-2xl font-normal">
+                    {activity.title}
+                  </p>
+
+                  {activity.description && (
+                    <p className="mt-2 text-xs sm:text-sm font-light leading-relaxed text-white/85">
+                      {activity.description}
                     </p>
-                    <p className="text-lg sm:text-xl md:text-2xl font-normal py-2 sm:py-3">
-                      {activity.title}
-                    </p>
+                  )}
+
+                  {activity.link && (
                     <Link
                       to={activity.link}
-                      className="text-sm sm:text-base font-medium flex items-center gap-1 sm:gap-2 hover:opacity-80 cursor-pointer transition-opacity">
-                      DISCOVER TRIP <span><ChevronRight/>
-                      </span>
+                      className="mt-3 sm:mt-4 text-sm sm:text-base font-medium flex items-center gap-1 sm:gap-2 hover:opacity-80 cursor-pointer transition-opacity"
+                    >
+                      DISCOVER TRIP
+                      <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
                     </Link>
-                  </div>
+                  )}
                 </div>
               </div>
-            ))}
-          </Slider>
-        </div>
+            </div>
+          ))}
+        </Slider>
       </div>
     </div>
   );
